@@ -38,7 +38,8 @@ ROOT_URLCONF = "educourse.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        # پوشه templates اصلی پروژه برای base.html و صفحه‌های خطا
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -78,4 +79,11 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
+
+# مسیرهای ورود و خروج کاربر
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "home"
+LOGOUT_REDIRECT_URL = "home"
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

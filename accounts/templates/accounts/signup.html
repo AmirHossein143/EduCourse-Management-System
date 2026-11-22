@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}ثبت‌نام{% endblock %}
+
+{% block content %}
+    <section class="card form-card">
+        <h1>ثبت‌نام در سامانه</h1>
+        <p class="muted">نقش خود را مدرس یا دانشجو انتخاب کنید.</p>
+        <form method="post">
+            {% csrf_token %}
+            {% include "includes/form_fields.html" %}
+            <button type="submit" class="btn">ثبت‌نام</button>
+        </form>
+        <p class="muted">قبلاً ثبت‌نام کرده‌اید؟ <a href="{% url 'accounts:login' %}">وارد شوید</a></p>
+    </section>
+{% endblock %}

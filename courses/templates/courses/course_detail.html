@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load course_extras %}
+
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+    <section class="card">
+        <span class="badge">{{ course.category.name }}</span>
+        <h1>{{ course.title }}</h1>
+        <p>{{ course.description|linebreaksbr }}</p>
+
+        <table class="info-table">
+            <tr><th>مدرس</th><td>{{ course.instructor.user.get_full_name|default:course.instructor.user.username }}</td></tr>
+            <tr><th>زمان شروع</th><td>{{ course.start_time|date:"Y/m/d H:i" }}</td></tr>
+            <tr><th>زمان پایان</th><td>{{ course.end_time|date:"Y/m/d H:i" }}</td></tr>
+            <tr><th>هزینه</th><td>{{ course.price|price_display }}</td></tr>
+            <tr><th>ظرفیت</th><td>{{ course.capacity }} نفر (باقی‌مانده: {{ remaining }} نفر)</td></tr>
+        </table>
+
+        <div class="actions">
+            {% if is_owner %}
+                {# مدرس همین دوره #}
+                <a href="{% url 'courses:update' course.pk %}" class="btn">ویرایش دوره</a>
+                <a href="{% url 'courses:lesson_create' course.pk %}" class="btn">افزودن جلسه</a>
+                <a href="{% url 'enrollments:course_students' course.pk %}" class="btn btn-secondary">
+                    دانشجوها ({{ course.student_count }})
+                </a>
+            {% elif is_enrolled %}
+                <span class="alert alert-success">شما در این دوره ثبت‌نام کرده‌اید.</span>
+            {% elif user.profile.is_student %}
+                {% if remaining > 0 %}
+                    <form action="{% url 'enrollments:enroll' course.pk %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn">ثبت‌نام در دوره</button>
+                    </form>
+                {% else %}
+                    <span class="alert alert-error">ظرفیت این دوره تکمیل شده است.</span>
+                {% endif %}
+            {% elif not user.is_authenticated %}
+                <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn">برای ثبت‌نام وارد شوید</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>جلسه‌های دوره</h2>
+        {% if lessons %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>شماره</th>
+                        <th>عنوان</th>
+                        <th>زمان</th>
+                        {% if is_owner %}<th>عملیات</th>{% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for lesson in lessons %}
+                        <tr>
+                            <td>{{ lesson.number }}</td>
+                            <td>
+                                {{ lesson.title }}
+                                {% if lesson.description %}<br><small class="muted">{{ lesson.description }}</small>{% endif %}
+                            </td>
+                            <td>{{ lesson.start_time|date:"Y/m/d H:i" }} تا {{ lesson.end_time|date:"H:i" }}</td>
+                            {% if is_owner %}
+                                <td>
+                                    <a href="{% url 'courses:lesson_update' lesson.pk %}">ویرایش</a> |
+                                    <a href="{% url 'courses:lesson_delete' lesson.pk %}">حذف</a>
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="muted">هنوز جلسه‌ای برای این دوره تعریف نشده است.</p>
+        {% endif %}
+    </section>
+{% endblock %}

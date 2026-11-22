@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}دوره‌های آموزشی{% endblock %} | EduCourse</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a class="brand" href="{% url 'home' %}">
+                <img src="{% static 'img/logo.svg' %}" alt="" width="32" height="32">
+                EduCourse
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'courses:list' %}">همه دوره‌ها</a>
+
+                {% if user.is_authenticated %}
+                    {# برای مدیر سایت که پروفایل ندارد، user.profile خالی است و این شرط‌ها نادیده گرفته می‌شوند. #}
+                    {% if user.profile.is_instructor %}
+                        <a href="{% url 'courses:teaching' %}">دوره‌های من</a>
+                        <a href="{% url 'courses:create' %}">تعریف دوره</a>
+                    {% elif user.profile.is_student %}
+                        <a href="{% url 'enrollments:my' %}">دوره‌های ثبت‌نامی من</a>
+                    {% endif %}
+                    {% if user.is_staff %}
+                        <a href="{% url 'admin:index' %}">پنل مدیریت</a>
+                    {% endif %}
+
+                    <span class="user-name">
+                        {{ user.get_full_name|default:user.username }}
+                        {% if user.profile %}({{ user.profile.get_role_display }}){% endif %}
+                    </span>
+                    <form action="{% url 'accounts:logout' %}" method="post" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="link-button">خروج</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}">ورود</a>
+                    <a href="{% url 'accounts:signup' %}" class="btn btn-small">ثبت‌نام</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% include "includes/messages.html" %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">پروژه درس برنامه‌نویسی وب — سامانه مدیریت دوره‌های آموزشی</div>
+    </footer>
+</body>
+</html>

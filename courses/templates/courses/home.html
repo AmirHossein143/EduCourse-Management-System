@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}صفحه اصلی{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>سامانه مدیریت دوره‌های آموزشی</h1>
+        <p>مدرس‌ها دوره و جلسه تعریف می‌کنند و دانشجوها در دوره‌ها ثبت‌نام می‌کنند.</p>
+
+        {# جستجو با GET به صفحه فهرست دوره‌ها فرستاده می‌شود. #}
+        <form action="{% url 'courses:list' %}" method="get" class="search-form">
+            <input type="text" name="q" placeholder="جستجوی عنوان یا موضوع دوره...">
+            <button type="submit" class="btn">جستجو</button>
+        </form>
+
+        {% if categories %}
+            <div class="tags">
+                {% for category in categories %}
+                    <a href="{% url 'courses:list' %}?category={{ category.pk }}" class="badge">{{ category.name }}</a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+
+    <h2>جدیدترین دوره‌ها</h2>
+    <div class="grid">
+        {% for course in latest_courses %}
+            {% include "includes/course_card.html" %}
+        {% empty %}
+            <p class="muted">هنوز دوره‌ای ثبت نشده است.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

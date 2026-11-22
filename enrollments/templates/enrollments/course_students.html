@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}دانشجوهای {{ course.title }}{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h1>دانشجوهای دوره «{{ course.title }}»</h1>
+        <a href="{% url 'courses:detail' course.pk %}" class="btn btn-secondary">بازگشت به دوره</a>
+    </div>
+
+    <p class="muted">{{ enrollments|length }} نفر از {{ course.capacity }} نفر ثبت‌نام کرده‌اند.</p>
+
+    {% if enrollments %}
+        <table class="table card">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>نام دانشجو</th>
+                    <th>ایمیل</th>
+                    <th>تاریخ ثبت‌نام</th>
+                    <th>نمره</th>
+                    <th>ارزیابی</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrollment in enrollments %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ enrollment.student.user.get_full_name|default:enrollment.student.user.username }}</td>
+                        <td>{{ enrollment.student.user.email|default:"—" }}</td>
+                        <td>{{ enrollment.enrolled_at|date:"Y/m/d" }}</td>
+                        <td>{{ enrollment.grade|default_if_none:"ثبت نشده" }}</td>
+                        <td>{{ enrollment.evaluation|default:"—"|truncatewords:8 }}</td>
+                        <td><a href="{% url 'enrollments:grade' enrollment.pk %}">ثبت نمره / ارزیابی</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="muted">هنوز دانشجویی در این دوره ثبت‌نام نکرده است.</p>
+    {% endif %}
+{% endblock %}

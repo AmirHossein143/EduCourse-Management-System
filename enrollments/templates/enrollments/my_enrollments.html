@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load course_extras %}
+
+{% block title %}دوره‌های ثبت‌نامی من{% endblock %}
+
+{% block content %}
+    <h1>دوره‌هایی که در آن‌ها ثبت‌نام کرده‌ام</h1>
+
+    {% if enrollments %}
+        <table class="table card">
+            <thead>
+                <tr>
+                    <th>دوره</th>
+                    <th>مدرس</th>
+                    <th>شروع</th>
+                    <th>هزینه</th>
+                    <th>تاریخ ثبت‌نام</th>
+                    <th>نمره</th>
+                    <th>ارزیابی مدرس</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrollment in enrollments %}
+                    <tr>
+                        <td><a href="{% url 'courses:detail' enrollment.course.pk %}">{{ enrollment.course.title }}</a></td>
+                        <td>{{ enrollment.course.instructor.user.get_full_name|default:enrollment.course.instructor.user.username }}</td>
+                        <td>{{ enrollment.course.start_time|date:"Y/m/d" }}</td>
+                        <td>{{ enrollment.course.price|price_display }}</td>
+                        <td>{{ enrollment.enrolled_at|date:"Y/m/d" }}</td>
+                        <td>{{ enrollment.grade|default_if_none:"ثبت نشده" }}</td>
+                        <td>{{ enrollment.evaluation|default:"—" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="muted">هنوز در هیچ دوره‌ای ثبت‌نام نکرده‌اید. <a href="{% url 'courses:list' %}">مشاهده دوره‌ها</a></p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,342 @@
+/* استایل ساده و راست‌به‌چپ سایت */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #222;
+    background: #f4f6f9;
+}
+
+a {
+    color: #2f6690;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+main.container {
+    padding-top: 24px;
+    padding-bottom: 40px;
+    min-height: 70vh;
+}
+
+/* نوار بالای صفحه */
+.navbar {
+    background: #2f6690;
+    color: #fff;
+}
+
+.navbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-links a,
+.link-button {
+    color: #fff;
+}
+
+.user-name {
+    color: #ffd166;
+}
+
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+.link-button {
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.footer {
+    background: #e3e8ef;
+    color: #555;
+    padding: 16px 0;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* کارت‌ها و چیدمان */
+.card {
+    background: #fff;
+    border: 1px solid #dde3ea;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.course-card {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+}
+
+.course-card h3 {
+    margin: 8px 0 4px;
+}
+
+.card-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.meta {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #555;
+}
+
+.hero {
+    text-align: center;
+    padding: 24px 0;
+}
+
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.center {
+    text-align: center;
+}
+
+.muted {
+    color: #666;
+}
+
+.badge {
+    display: inline-block;
+    background: #e8f1f8;
+    color: #2f6690;
+    border-radius: 12px;
+    padding: 0 10px;
+    font-size: 13px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* دکمه‌ها */
+.btn {
+    display: inline-block;
+    background: #2f6690;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #245273;
+    text-decoration: none;
+}
+
+.btn-small {
+    padding: 2px 12px;
+    font-size: 13px;
+}
+
+.btn-secondary {
+    background: #6c7a89;
+}
+
+.btn-danger {
+    background: #c0392b;
+}
+
+/* جدول‌ها */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    padding: 0;
+    display: block;
+    overflow-x: auto;
+}
+
+.table th,
+.table td,
+.info-table th,
+.info-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e5e9ee;
+    text-align: right;
+    vertical-align: top;
+}
+
+.table th {
+    background: #f0f3f7;
+    white-space: nowrap;
+}
+
+.info-table th {
+    width: 140px;
+    color: #555;
+    font-weight: normal;
+}
+
+/* فرم‌ها */
+.form-card {
+    max-width: 560px;
+    margin: 0 auto 20px;
+}
+
+.form-field {
+    margin-bottom: 14px;
+}
+
+.form-field label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="datetime-local"],
+select,
+textarea {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #c5ced8;
+    border-radius: 6px;
+    font: inherit;
+    background: #fff;
+}
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    max-width: 700px;
+    margin: 16px auto;
+}
+
+.search-form input,
+.search-form select {
+    flex: 1;
+    min-width: 180px;
+    width: auto;
+}
+
+.help {
+    display: block;
+    color: #666;
+}
+
+.help ul {
+    margin: 4px 0;
+    padding-right: 20px;
+}
+
+.required,
+.error {
+    color: #c0392b;
+}
+
+.error {
+    display: block;
+}
+
+.has-error input,
+.has-error select,
+.has-error textarea {
+    border-color: #c0392b;
+}
+
+/* پیام‌ها */
+.alert {
+    display: block;
+    border-radius: 6px;
+    padding: 8px 14px;
+    margin-bottom: 10px;
+}
+
+.alert-success {
+    background: #e3f4e8;
+    color: #1e6b37;
+}
+
+.alert-info {
+    background: #e8f1f8;
+    color: #245273;
+}
+
+.alert-warning {
+    background: #fff4d6;
+    color: #7a5a00;
+}
+
+.alert-error {
+    background: #fbe5e3;
+    color: #9b2c20;
+}

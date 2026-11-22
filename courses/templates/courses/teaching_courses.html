@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load course_extras %}
+
+{% block title %}دوره‌های من{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h1>دوره‌هایی که تدریس می‌کنم</h1>
+        <a href="{% url 'courses:create' %}" class="btn">تعریف دوره جدید</a>
+    </div>
+
+    {% if courses %}
+        <table class="table card">
+            <thead>
+                <tr>
+                    <th>عنوان</th>
+                    <th>موضوع</th>
+                    <th>شروع</th>
+                    <th>ثبت‌نام</th>
+                    <th>هزینه</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for course in courses %}
+                    <tr>
+                        <td><a href="{% url 'courses:detail' course.pk %}">{{ course.title }}</a></td>
+                        <td>{{ course.category.name }}</td>
+                        <td>{{ course.start_time|date:"Y/m/d" }}</td>
+                        <td>{{ course.student_count }} / {{ course.capacity }}</td>
+                        <td>{{ course.price|price_display }}</td>
+                        <td>
+                            <a href="{% url 'courses:update' course.pk %}">ویرایش</a> |
+                            <a href="{% url 'courses:lesson_create' course.pk %}">افزودن جلسه</a> |
+                            <a href="{% url 'enrollments:course_students' course.pk %}">دانشجوها و نمره‌ها</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="muted">هنوز دوره‌ای تعریف نکرده‌اید.</p>
+    {% endif %}
+{% endblock %}

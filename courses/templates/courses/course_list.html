@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}همه دوره‌ها{% endblock %}
+
+{% block content %}
+    <h1>همه دوره‌ها</h1>
+
+    <form method="get" class="card search-form">
+        {{ form.q }}
+        {{ form.category }}
+        <button type="submit" class="btn">جستجو</button>
+        {% if request.GET %}<a href="{% url 'courses:list' %}">حذف فیلترها</a>{% endif %}
+    </form>
+
+    <p class="muted">{{ courses|length }} دوره پیدا شد.</p>
+
+    <div class="grid">
+        {% for course in courses %}
+            {% include "includes/course_card.html" %}
+        {% empty %}
+            <p class="muted">دوره‌ای با این مشخصات پیدا نشد.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

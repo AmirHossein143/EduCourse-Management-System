@@ -57,6 +57,13 @@ class Course(models.Model):
         if self.start_time and self.end_time and self.end_time <= self.start_time:
             raise ValidationError({"end_time": "پایان دوره باید بعد از شروع آن باشد."})
 
+    def remaining_capacity(self):
+        # ظرفیت باقی‌مانده = ظرفیت کل منهای تعداد ثبت‌نام‌ها
+        return self.capacity - self.enrollments.count()
+
+    def is_full(self):
+        return self.remaining_capacity() <= 0
+
 
 class Lesson(models.Model):
     course = models.ForeignKey(

@@ -1,0 +1,16 @@
+{% load course_extras %}
+{# کارت یک دوره؛ در صفحه اصلی و فهرست دوره‌ها با include استفاده می‌شود. #}
+<article class="card course-card">
+    <span class="badge">{{ course.category.name }}</span>
+    <h3><a href="{% url 'courses:detail' course.pk %}">{{ course.title }}</a></h3>
+    <p class="muted">{{ course.description|truncatewords:15 }}</p>
+    <ul class="meta">
+        <li>مدرس: {{ course.instructor.user.get_full_name|default:course.instructor.user.username }}</li>
+        <li>شروع: {{ course.start_time|date:"Y/m/d" }}</li>
+        <li>ثبت‌نام: {{ course.student_count }} از {{ course.capacity }} نفر</li>
+    </ul>
+    <div class="card-footer">
+        <strong>{{ course.price|price_display }}</strong>
+        <a href="{% url 'courses:detail' course.pk %}" class="btn btn-small">جزئیات</a>
+    </div>
+</article>

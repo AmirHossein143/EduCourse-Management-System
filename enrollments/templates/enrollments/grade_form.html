@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}ثبت نمره{% endblock %}
+
+{% block content %}
+    <section class="card form-card">
+        <h1>ثبت نمره و ارزیابی</h1>
+        <p class="muted">
+            دانشجو: {{ enrollment.student.user.get_full_name|default:enrollment.student.user.username }}
+            — دوره: {{ enrollment.course.title }}
+        </p>
+        <form method="post">
+            {% csrf_token %}
+            {% include "includes/form_fields.html" %}
+            <button type="submit" class="btn">ذخیره</button>
+            <a href="{% url 'enrollments:course_students' enrollment.course_id %}">انصراف</a>
+        </form>
+    </section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}عدم دسترسی{% endblock %}
+
+{% block content %}
+    <section class="card center">
+        <h1>۴۰۳ — عدم دسترسی</h1>
+        <p>{{ exception|default:"شما اجازه دسترسی به این صفحه را ندارید." }}</p>
+        <a href="{% url 'home' %}" class="btn">بازگشت به صفحه اصلی</a>
+    </section>
+{% endblock %}
