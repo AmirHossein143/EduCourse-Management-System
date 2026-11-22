@@ -6,6 +6,8 @@
 
 ## فایل‌های مهم
 
+- [نمودارهای فرآیند به‌صورت تصویری و قابل چاپ](docs/process-diagrams/process-diagrams.html) و [نسخه PDF آماده تحویل](output/pdf/educourse-phase1-diagrams-checked.pdf).
+
 - [گزارش فاز اول و نمودار فرایندها](docs/phase1.md)؛ نمودارهای Mermaid را در GitHub یا Markdown Preview نسخه‌های جدید VS Code ببینید. در ویرایشگر متنی فقط کد نمودارها دیده می‌شود.
 - [مدل پروفایل](accounts/models.py)
 - [مدل موضوع، دوره و جلسه](courses/models.py)
