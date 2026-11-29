@@ -1,3 +1,10 @@
+# اجرای پروژه با Docker (اختیاری؛ پروژه بدون Docker هم اجرا می‌شود — README را ببینید)
+#
+#   docker compose up --build    → دیتابیس + سایت جنگو روی http://127.0.0.1:8000
+#   docker compose up -d --wait db → فقط دیتابیس (برای اجرای جنگو روی خود سیستم)
+#
+# هر دو سرویس مقدارها را از فایل .env می‌خوانند.
+
 services:
   db:
     image: postgres:16-alpine
@@ -6,7 +13,8 @@ services:
       POSTGRES_USER: ${DB_USER:-educourse}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env first}
     ports:
-      - "127.0.0.1:${DB_PORT:-5432}:5432"
+      # پورت 5433 روی سیستم، تا با PostgreSQL نصب‌شده روی همان سیستم (پورت 5432) تداخل نداشته باشد.
+      - "127.0.0.1:${DOCKER_DB_PORT:-5433}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -14,6 +22,24 @@ services:
       interval: 2s
       timeout: 5s
       retries: 20
+
+  web:
+    build: .
+    # هر بار که کانتینر بالا می‌آید، migrationها اجرا و سپس سرور توسعه روشن می‌شود.
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    env_file: .env
+    environment:
+      # داخل Docker، جنگو با نام سرویس db و پورت داخلی 5432 به دیتابیس وصل می‌شود.
+      DB_HOST: db
+      DB_PORT: "5432"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # کد پروژه به کانتینر وصل می‌شود تا تغییرات بدون build دوباره دیده شوند.
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   postgres_data:

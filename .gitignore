@@ -10,3 +10,5 @@ db.sqlite3
 backups/*.dump
 tmp/process-diagrams/
 output/
+# local editor and Claude Code settings
+.claude/

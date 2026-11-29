@@ -3,8 +3,7 @@
 این بسته شامل سه فرآیند مستقل و یک نمودار موجودیت–رابطه (ERD) است؛ برای هر کدام هدف، نقش‌ها، مراحل اصلی، تصمیم‌ها و مسیرهای خطا ارائه شده است.
 
 - [گزارش تصویری فارسی؛ قابل مشاهده بدون اینترنت](process-diagrams.html)
-- [نسخه PDF آماده تحویل و چاپ؛ چهار صفحه A3 عمودی](../../output/pdf/educourse-phase1-diagrams-checked.pdf)
-- [نمودار روابط مدل‌ها؛ PDF مستقل](../../output/pdf/educourse-entity-relationships-checked.pdf)
+- نسخه PDF (چهار صفحه A3 عمودی): فایل‌های PDF در مخزن نیستند، چون پوشه `output/` در گیت نادیده گرفته می‌شود. صفحه HTML بالا را در مرورگر باز کنید و با Print → Save as PDF ذخیره کنید، یا طبق بخش «بازتولید خروجی» آن را بسازید.
 - [نمودار روابط مدل‌ها؛ SVG](04-entity-relationships.svg)
 - [برنامه‌ریزی دوره و جلسه‌ها؛ SVG](01-course-planning.svg)
 - [ثبت‌نام دانشجو در دوره؛ SVG](02-course-enrollment.svg)
@@ -27,7 +26,7 @@ ERD تمام فیلدهای پنج مدل اختصاصی پروژه و شش را
 
 ## بازتولید خروجی
 
-اسکریپت `build_process_diagrams.py` با کتابخانه استاندارد Python، SVG و HTML را تولید می‌کند. اسکریپت `render_process_diagrams.cjs` با Playwright/Firefox چهار صفحه HTML را تصویربرداری می‌کند؛ سپس حالت `--pdf` اسکریپت Python با ReportLab تصاویر را در PDF قرار می‌دهد. خروجی PDF از همین نمودارهای SVG ساخته شده است. مسیر بسته‌های Node از متغیر `EDUCOURSE_NODE_MODULES`، مسیر مستقیم بسته Playwright از `EDUCOURSE_PLAYWRIGHT` و مسیر Firefox از `EDUCOURSE_FIREFOX` قابل تنظیم است. برای بازسازی PDF، ReportLab و مرورگر Firefox سازگار با نسخه Playwright لازم است.
+اسکریپت `build_process_diagrams.py` با کتابخانه استاندارد Python، SVG و HTML را تولید می‌کند. اسکریپت `render_process_diagrams.cjs` با Playwright/Firefox چهار صفحه HTML را تصویربرداری می‌کند؛ سپس حالت `--pdf` اسکریپت Python با ReportLab تصاویر را در PDF قرار می‌دهد. خروجی PDF از همین نمودارهای SVG ساخته می‌شود و در پوشه `output/pdf/` قرار می‌گیرد که وارد گیت نمی‌شود. مسیر بسته‌های Node از متغیر `EDUCOURSE_NODE_MODULES`، مسیر مستقیم بسته Playwright از `EDUCOURSE_PLAYWRIGHT` و مسیر Firefox از `EDUCOURSE_FIREFOX` قابل تنظیم است. برای بازسازی PDF، ReportLab و مرورگر Firefox سازگار با نسخه Playwright لازم است.
 
 ```powershell
 python docs/process-diagrams/build_process_diagrams.py
