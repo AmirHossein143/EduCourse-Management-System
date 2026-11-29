@@ -1,13 +1,15 @@
 from datetime import timedelta
 
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 
-from accounts.models import Profile
 from courses.models import Category, Course, Lesson
 from enrollments.models import Enrollment
+
+
+User = get_user_model()
 
 
 # رمز همه کاربرهای آزمایشی؛ فقط برای اجرای محلی پروژه است.
@@ -20,14 +22,14 @@ class Command(BaseCommand):
     help = "Load test data: categories, instructors, students, courses, lessons and enrollments"
 
     def make_user(self, username, first_name, last_name, role):
-        user = User.objects.create_user(
+        return User.objects.create_user(
             username=username,
             password=TEST_PASSWORD,
             first_name=first_name,
             last_name=last_name,
             email=f"{username}@example.com",
+            role=role,
         )
-        return Profile.objects.create(user=user, role=role)
 
     @transaction.atomic
     def handle(self, *args, **options):

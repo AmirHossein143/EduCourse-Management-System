@@ -27,8 +27,8 @@
                 {% for enrollment in enrollments %}
                     <tr>
                         <td>{{ forloop.counter }}</td>
-                        <td>{{ enrollment.student.user.get_full_name|default:enrollment.student.user.username }}</td>
-                        <td>{{ enrollment.student.user.email|default:"—" }}</td>
+                        <td>{{ enrollment.student.get_full_name|default:enrollment.student.username }}</td>
+                        <td>{{ enrollment.student.email|default:"—" }}</td>
                         <td>{{ enrollment.enrolled_at|date:"Y/m/d" }}</td>
                         <td>{{ enrollment.grade|default_if_none:"ثبت نشده" }}</td>
                         <td>{{ enrollment.evaluation|default:"—"|truncatewords:8 }}</td>

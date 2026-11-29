@@ -1,8 +1,7 @@
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
-
-from accounts.models import Profile
 
 
 class Category(models.Model):
@@ -27,7 +26,7 @@ class Course(models.Model):
         verbose_name="موضوع",
     )
     instructor = models.ForeignKey(
-        Profile,
+        settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,
         related_name="teaching_courses",
         limit_choices_to={"role": "instructor"},

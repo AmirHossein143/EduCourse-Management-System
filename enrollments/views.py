@@ -5,7 +5,7 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from accounts.utils import get_instructor_profile, get_student_profile
+from accounts.utils import get_instructor, get_student
 from courses.models import Course
 from courses.views import get_own_course
 
@@ -16,7 +16,7 @@ from .models import Enrollment
 @login_required
 @require_POST  # ثبت‌نام اطلاعات را تغییر می‌دهد، پس فقط با POST انجام می‌شود.
 def enroll(request, course_id):
-    student = get_student_profile(request)
+    student = get_student(request)
 
     # select_for_update دوره را تا پایان تراکنش قفل می‌کند تا دو درخواست هم‌زمان
     # نتوانند بیشتر از ظرفیت ثبت‌نام کنند.
@@ -36,10 +36,10 @@ def enroll(request, course_id):
 
 @login_required
 def my_enrollments(request):
-    student = get_student_profile(request)
+    student = get_student(request)
     enrollments = (
         Enrollment.objects.filter(student=student)
-        .select_related("course", "course__category", "course__instructor__user")
+        .select_related("course", "course__category", "course__instructor")
         .order_by("course__start_time")
     )
     return render(request, "enrollments/my_enrollments.html", {"enrollments": enrollments})
@@ -48,16 +48,16 @@ def my_enrollments(request):
 @login_required
 def course_students(request, course_id):
     course = get_own_course(request, course_id)
-    enrollments = course.enrollments.select_related("student__user").order_by("enrolled_at")
+    enrollments = course.enrollments.select_related("student").order_by("enrolled_at")
     context = {"course": course, "enrollments": enrollments}
     return render(request, "enrollments/course_students.html", context)
 
 
 @login_required
 def grade_enrollment(request, pk):
-    instructor = get_instructor_profile(request)
+    instructor = get_instructor(request)
     enrollment = get_object_or_404(
-        Enrollment.objects.select_related("course", "student__user"), pk=pk
+        Enrollment.objects.select_related("course", "student"), pk=pk
     )
     # فقط مدرس همان دوره اجازه ثبت نمره دارد.
     if enrollment.course.instructor_id != instructor.id:

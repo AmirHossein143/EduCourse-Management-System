@@ -10,7 +10,7 @@
         <p>{{ course.description|linebreaksbr }}</p>
 
         <table class="info-table">
-            <tr><th>مدرس</th><td>{{ course.instructor.user.get_full_name|default:course.instructor.user.username }}</td></tr>
+            <tr><th>مدرس</th><td>{{ course.instructor.get_full_name|default:course.instructor.username }}</td></tr>
             <tr><th>زمان شروع</th><td>{{ course.start_time|date:"Y/m/d H:i" }}</td></tr>
             <tr><th>زمان پایان</th><td>{{ course.end_time|date:"Y/m/d H:i" }}</td></tr>
             <tr><th>هزینه</th><td>{{ course.price|price_display }}</td></tr>
@@ -27,7 +27,7 @@
                 </a>
             {% elif is_enrolled %}
                 <span class="alert alert-success">شما در این دوره ثبت‌نام کرده‌اید.</span>
-            {% elif user.profile.is_student %}
+            {% elif user.is_student %}
                 {% if remaining > 0 %}
                     <form action="{% url 'enrollments:enroll' course.pk %}" method="post">
                         {% csrf_token %}

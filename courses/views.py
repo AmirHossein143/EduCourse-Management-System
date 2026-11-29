@@ -5,7 +5,7 @@ from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.generic import DetailView, ListView
 
-from accounts.utils import get_instructor_profile, get_profile
+from accounts.utils import get_instructor
 from enrollments.models import Enrollment
 
 from .forms import CourseForm, CourseSearchForm, LessonForm
@@ -15,7 +15,7 @@ from .models import Category, Course, Lesson
 def course_queryset():
     """دوره‌ها به همراه موضوع، مدرس و تعداد دانشجوهای ثبت‌نام‌شده."""
     return (
-        Course.objects.select_related("category", "instructor__user")
+        Course.objects.select_related("category", "instructor")
         .annotate(student_count=Count("enrollments"))
         .order_by("start_time")
     )
@@ -66,22 +66,22 @@ class CourseDetailView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         course = self.object
-        profile = get_profile(self.request.user)
+        user = self.request.user
 
         context["lessons"] = course.lessons.all()
         context["remaining"] = course.capacity - course.student_count
-        context["is_owner"] = profile is not None and course.instructor_id == profile.id
+        context["is_owner"] = user.is_authenticated and course.instructor_id == user.id
         context["is_enrolled"] = (
-            profile is not None
-            and profile.is_student
-            and Enrollment.objects.filter(student=profile, course=course).exists()
+            user.is_authenticated
+            and user.is_student
+            and Enrollment.objects.filter(student=user, course=course).exists()
         )
         return context
 
 
 def get_own_course(request, pk):
     """دوره را پیدا می‌کند و بررسی می‌کند که متعلق به مدرس واردشده باشد."""
-    instructor = get_instructor_profile(request)
+    instructor = get_instructor(request)
     course = get_object_or_404(Course, pk=pk)
     if course.instructor_id != instructor.id:
         raise PermissionDenied("شما مدرس این دوره نیستید.")
@@ -90,14 +90,14 @@ def get_own_course(request, pk):
 
 @login_required
 def teaching_courses(request):
-    instructor = get_instructor_profile(request)
+    instructor = get_instructor(request)
     courses = course_queryset().filter(instructor=instructor)
     return render(request, "courses/teaching_courses.html", {"courses": courses})
 
 
 @login_required
 def course_create(request):
-    instructor = get_instructor_profile(request)
+    instructor = get_instructor(request)
     if not Category.objects.exists():
         messages.error(request, "هنوز موضوعی تعریف نشده است. از مدیر سایت بخواهید موضوع اضافه کند.")
         return redirect("courses:teaching")

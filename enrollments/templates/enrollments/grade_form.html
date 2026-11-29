@@ -6,7 +6,7 @@
     <section class="card form-card">
         <h1>ثبت نمره و ارزیابی</h1>
         <p class="muted">
-            دانشجو: {{ enrollment.student.user.get_full_name|default:enrollment.student.user.username }}
+            دانشجو: {{ enrollment.student.get_full_name|default:enrollment.student.username }}
             — دوره: {{ enrollment.course.title }}
         </p>
         <form method="post">

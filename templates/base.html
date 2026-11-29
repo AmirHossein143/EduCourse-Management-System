@@ -19,11 +19,11 @@
                 <a href="{% url 'courses:list' %}">همه دوره‌ها</a>
 
                 {% if user.is_authenticated %}
-                    {# برای مدیر سایت که پروفایل ندارد، user.profile خالی است و این شرط‌ها نادیده گرفته می‌شوند. #}
-                    {% if user.profile.is_instructor %}
+                    {# مدیر سایت نقشی ندارد، پس هیچ‌کدام از این دو شرط برای او برقرار نیست. #}
+                    {% if user.is_instructor %}
                         <a href="{% url 'courses:teaching' %}">دوره‌های من</a>
                         <a href="{% url 'courses:create' %}">تعریف دوره</a>
-                    {% elif user.profile.is_student %}
+                    {% elif user.is_student %}
                         <a href="{% url 'enrollments:my' %}">دوره‌های ثبت‌نامی من</a>
                     {% endif %}
                     {% if user.is_staff %}
@@ -32,7 +32,7 @@
 
                     <span class="user-name">
                         {{ user.get_full_name|default:user.username }}
-                        {% if user.profile %}({{ user.profile.get_role_display }}){% endif %}
+                        {% if user.role %}({{ user.get_role_display }}){% endif %}
                     </span>
                     <form action="{% url 'accounts:logout' %}" method="post" class="inline-form">
                         {% csrf_token %}

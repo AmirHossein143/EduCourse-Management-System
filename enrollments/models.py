@@ -1,13 +1,13 @@
+from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
-from accounts.models import Profile
 from courses.models import Course
 
 
 class Enrollment(models.Model):
     student = models.ForeignKey(
-        Profile,
+        settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,
         related_name="enrollments",
         limit_choices_to={"role": "student"},
@@ -37,4 +37,4 @@ class Enrollment(models.Model):
         unique_together = [("student", "course")]
 
     def __str__(self):
-        return f"{self.student.user.username} - {self.course.title}"
+        return f"{self.student.username} - {self.course.title}"

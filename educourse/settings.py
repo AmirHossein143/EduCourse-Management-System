@@ -33,6 +33,9 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+# مدل کاربر اختصاصی پروژه (AbstractUser) به‌جای User آماده Django
+AUTH_USER_MODEL = "accounts.User"
+
 ROOT_URLCONF = "educourse.urls"
 
 TEMPLATES = [
