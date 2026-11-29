@@ -5,7 +5,19 @@ from django.db import models
 from courses.models import Course
 
 
+class EnrollmentQuerySet(models.QuerySet):
+    # ثبت‌نام‌های یک دانشجو را برای فهرست دوره‌ها و بررسی ثبت‌نام قبلی جدا می‌کند.
+    def for_student(self, student):
+        return self.filter(student=student)
+
+    # ثبت‌نام‌های یک دوره را برای فهرست دانشجوها و بررسی ثبت‌نام قبلی جدا می‌کند.
+    def for_course(self, course):
+        return self.filter(course=course)
+
+
 class Enrollment(models.Model):
+    objects = EnrollmentQuerySet.as_manager()
+
     student = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,

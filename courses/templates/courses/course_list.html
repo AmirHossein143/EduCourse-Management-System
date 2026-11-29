@@ -5,6 +5,10 @@
 {% block content %}
     <h1>همه دوره‌ها</h1>
 
+    {% if last_visit %}
+        <p class="muted">بازدید قبلی از فهرست دوره‌ها: <bdi>{{ last_visit }}</bdi></p>
+    {% endif %}
+
     <form method="get" class="card search-form">
         {{ form.q }}
         {{ form.category }}

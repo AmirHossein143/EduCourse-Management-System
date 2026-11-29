@@ -1,3 +1,4 @@
+import logging
 from datetime import timedelta
 
 from django.contrib.auth import get_user_model
@@ -10,6 +11,7 @@ from enrollments.models import Enrollment
 
 
 User = get_user_model()
+logger = logging.getLogger(__name__)
 
 
 # رمز همه کاربرهای آزمایشی؛ فقط برای اجرای محلی پروژه است.
@@ -34,6 +36,8 @@ class Command(BaseCommand):
     @transaction.atomic
     def handle(self, *args, **options):
         if User.objects.filter(username="teacher1").exists():
+            # اجرای تکراری را ثبت می‌کند تا مشخص باشد چرا داده‌ای اضافه نشد.
+            logger.info("Seed data skipped: test data already exists")
             self.stdout.write("Test data already exists; nothing was added.")
             return
 
@@ -94,6 +98,8 @@ class Command(BaseCommand):
         Enrollment.objects.create(student=student2, course=courses[3])
         Enrollment.objects.create(student=student3, course=courses[3], grade=16)
 
+        # پس از ذخیره قطعی داده‌ها، موفقیت دستور را بدون رمز آزمایشی در log می‌نویسد.
+        transaction.on_commit(lambda: logger.info("Seed data loaded"))
         self.stdout.write(self.style.SUCCESS(
             f"Test data loaded. Password of all test users: {TEST_PASSWORD}"
         ))

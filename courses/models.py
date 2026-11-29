@@ -2,6 +2,23 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
+from django.db.models import Count, Q
+
+
+class CourseQuerySet(models.QuerySet):
+    # تعداد ثبت‌نام‌ها، موضوع و مدرس را یک‌جا می‌گیرد تا هر کارت دوره پرس‌وجوی جدا نداشته باشد.
+    def with_student_count(self):
+        return self.select_related("category", "instructor").annotate(
+            student_count=Count("enrollments")
+        )
+
+    # عبارت جستجو را در عنوان دوره یا نام موضوع پیدا می‌کند تا شرط جستجو در مدل بماند.
+    def search(self, q):
+        return self.filter(Q(title__icontains=q) | Q(category__name__icontains=q))
+
+    # دوره‌های یک مدرس را برای صفحه «دوره‌های من» جدا می‌کند.
+    def taught_by(self, instructor):
+        return self.filter(instructor=instructor)
 
 
 class Category(models.Model):
@@ -17,6 +34,8 @@ class Category(models.Model):
 
 
 class Course(models.Model):
+    objects = CourseQuerySet.as_manager()
+
     title = models.CharField("عنوان", max_length=200)
     description = models.TextField("توضیحات")
     category = models.ForeignKey(

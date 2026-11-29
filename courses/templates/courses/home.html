@@ -22,6 +22,15 @@
         {% endif %}
     </section>
 
+    {% if recent_courses %}
+        <h2>دوره‌هایی که اخیراً دیدید</h2>
+        <div class="grid">
+            {% for course in recent_courses %}
+                {% include "includes/course_card.html" %}
+            {% endfor %}
+        </div>
+    {% endif %}
+
     <h2>جدیدترین دوره‌ها</h2>
     <div class="grid">
         {% for course in latest_courses %}

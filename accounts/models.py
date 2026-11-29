@@ -1,5 +1,15 @@
-from django.contrib.auth.models import AbstractUser
+from django.contrib.auth.models import AbstractUser, UserManager
 from django.db import models
+
+
+class CourseUserManager(UserManager):
+    # مدرس‌ها را برای انتخاب مدرس دوره در پنل مدیریت جدا می‌کند.
+    def instructors(self):
+        return self.filter(role="instructor")
+
+    # دانشجوها را برای انتخاب دانشجوی ثبت‌نام در پنل مدیریت جدا می‌کند.
+    def students(self):
+        return self.filter(role="student")
 
 
 class User(AbstractUser):
@@ -20,6 +30,8 @@ class User(AbstractUser):
     role = models.CharField("نقش", max_length=10, choices=ROLE_CHOICES, blank=True)
     phone = models.CharField("شماره تماس", max_length=15, blank=True)
     bio = models.TextField("درباره من", blank=True)
+
+    objects = CourseUserManager()
 
     class Meta(AbstractUser.Meta):
         verbose_name = "کاربر"

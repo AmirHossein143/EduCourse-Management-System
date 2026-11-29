@@ -89,4 +89,42 @@ LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "home"
 
+# Django داده‌های session را در دیتابیس نگه می‌دارد تا شناسه دوره‌ها روی سرور بماند.
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
+# شناسه session دو هفته در مرورگر معتبر است و جاوااسکریپت به آن دسترسی ندارد.
+SESSION_COOKIE_AGE = 14 * 24 * 60 * 60
+SESSION_COOKIE_HTTPONLY = True
+# Lax ارسال cookie نشست را در درخواست‌های میان‌سایتی محدود می‌کند.
+SESSION_COOKIE_SAMESITE = "Lax"
+
+# پوشه log را کنار manage.py می‌سازد تا در Docker هم روی پوشه پروژه نوشته شود.
+LOG_DIR = BASE_DIR / "logs"
+LOG_DIR.mkdir(exist_ok=True)
+
+# رویدادهای اپ‌ها در ترمینال و فایل ثبت می‌شوند تا هم‌زمان دیده و بعداً بررسی شوند.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "simple": {"format": "{asctime} {levelname} {name} {message}", "style": "{"},
+    },
+    "handlers": {
+        "console": {"class": "logging.StreamHandler", "formatter": "simple"},
+        "file": {
+            "class": "logging.FileHandler",
+            "filename": LOG_DIR / "educourse.log",
+            "encoding": "utf-8",
+            "formatter": "simple",
+        },
+    },
+    "loggers": {
+        "accounts": {"handlers": ["console", "file"], "level": "INFO", "propagate": False},
+        "courses": {"handlers": ["console", "file"], "level": "INFO", "propagate": False},
+        "enrollments": {"handlers": ["console", "file"], "level": "INFO", "propagate": False},
+        # Django خطاهای دسترسی (۴۰۳) و رد درخواست‌های CSRF را خودش گزارش می‌کند.
+        "django.request": {"handlers": ["console", "file"], "level": "WARNING", "propagate": False},
+        "django.security.csrf": {"handlers": ["console", "file"], "level": "WARNING", "propagate": False},
+    },
+}
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
